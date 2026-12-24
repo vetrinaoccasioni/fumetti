@@ -871,7 +871,7 @@ function collegaEventi() {
   });
   ["mod-1", "mod-2", "mod-3"].forEach(function (id) {
     $(id).addEventListener("click", function () {
-      state = MODELLI[id]();
+      state = MODELLI[id.replace("-", "")]();
       selPanel = 0; selItemId = null;
       renderTutto();
       messaggio("Modello caricato nell'editor: modificalo come vuoi.", "ok");
