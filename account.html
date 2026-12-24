@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/webp" href="logo.webp">
+<title>Accedi o registrati — Fumetti Bisesi Gianluca</title>
+<meta name="description" content="Registrati gratis a Fumetti Bisesi Gianluca: conferma la tua email e crea subito le tue strisce a fumetti. Account unico per tutti i nostri siti.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f4e79">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<script src="firebase-config.js"></script>
+</head>
+<body>
+<header>
+  <img src="logo.webp" alt="Logo Fumetti Bisesi Gianluca" style="display:block;margin:10px auto;max-width:200px;height:auto">
+  <p class="nome-sito">Fumetti Bisesi Gianluca</p>
+  <p class="sottotitolo">Crea le tue strisce a fumetti: gratis, con registrazione veloce</p>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="account.html" id="auth-link">Accedi</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <h1>Il tuo account</h1>
+  <p>L'editor di fumetti è <strong>GRATUITO</strong>: per usarlo serve solo un account con <strong>email confermata</strong> tramite il link di verifica che arriva via email. Il tuo account è <strong>unico per tutti i nostri siti</strong>: Vetrina Lavoro, Vetrina Auto, Vetrina Occasioni, Convertitore File e l'area clienti di Siti Web &amp; Social Media Manager.</p>
+  <p id="auth-msg" class="auth-msg" style="display:none"></p>
+
+  <div id="box-non-autenticato">
+    <div class="auth-griglia">
+      <form id="form-accesso" class="auth-box">
+        <h2>Accedi</h2>
+        <label>Email
+          <input type="email" id="log-email" required autocomplete="email">
+        </label>
+        <label>Password
+          <input type="password" id="log-password" required autocomplete="current-password">
+        </label>
+        <button type="submit" class="pulsante">Accedi</button>
+        <button type="button" id="btn-google" class="pulsante pulsante-google">Accedi con Google</button>
+        <p class="nota">Anche con Google, al primo accesso serve la conferma dell'account tramite il link di verifica via email.</p>
+      </form>
+
+      <form id="form-registrazione" class="auth-box">
+        <h2>Registrati gratis</h2>
+        <label>Email
+          <input type="email" id="reg-email" required autocomplete="email">
+        </label>
+        <label>Password (almeno 6 caratteri)
+          <input type="password" id="reg-password" required autocomplete="new-password" minlength="6">
+        </label>
+        <div style="display:flex;gap:10px;align-items:flex-start;background:#fff8ec;border:1px solid #f0dcb4;border-radius:10px;padding:12px 14px;margin:4px 0 18px">
+          <input type="checkbox" id="cf-cons" name="Autorizzazione_email" value="Sì, autorizzo" required style="margin-top:4px;transform:scale(1.2)">
+          <label for="cf-cons" style="font-weight:400;font-size:.92rem;color:#444;margin:0;line-height:1.5">Autorizzo Gianluca Bisesi a ricontattarmi e a inviarmi email informative e promozionali sui suoi servizi. Ho letto l'<a href="privacy.html">informativa privacy</a>. *</label>
+        </div>
+        <button type="submit" class="pulsante">Crea il mio account</button>
+        <p class="nota">Dopo la registrazione ti arriva un'<strong>email di verifica</strong>: clicca il suo link, è la conferma che la mail è davvero tua. Senza quella conferma l'account non si attiva e l'editor resta bloccato.</p>
+      </form>
+    </div>
+  </div>
+
+  <div id="box-autenticato" style="display:none">
+    <p>Hai effettuato l'accesso come <strong id="auth-email"></strong>.</p>
+
+    <div id="sezione-otp" class="auth-box">
+      <h2>Conferma con codice OTP</h2>
+      <div id="otp-stato">
+        <p><strong>Email da confermare.</strong> Stiamo attivando anche la conferma più forte con codice OTP («mail garantita da OTP», mai SMS): quando sarà disponibile, potrai attivare l'account inserendo qui il codice a 6 cifre ricevuto via email. Per ora l'attivazione avviene con il link di verifica via email.</p>
+      </div>
+      <div id="otp-form-wrap">
+        <div style="display:flex;gap:10px;align-items:flex-start;background:#fff8ec;border:1px solid #f0dcb4;border-radius:10px;padding:12px 14px;margin:4px 0 14px">
+          <input type="checkbox" id="otp-cons" name="Autorizzazione_email_otp" value="Sì, autorizzo" style="margin-top:4px;transform:scale(1.2)">
+          <label for="otp-cons" style="font-weight:400;font-size:.92rem;color:#444;margin:0;line-height:1.5">Autorizzo Gianluca Bisesi a ricontattarmi e a inviarmi email informative e promozionali sui suoi servizi. Ho letto l'<a href="privacy.html">informativa privacy</a>. *</label>
+        </div>
+        <p><button type="button" id="btn-otp-invia" class="pulsante">Invia il codice alla mia email</button></p>
+        <label>Codice OTP a 6 cifre
+          <input type="text" id="otp-codice" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Es. 123456">
+        </label>
+        <p><button type="button" id="btn-otp-conferma" class="pulsante">Conferma codice e attiva l'account</button></p>
+        <p class="nota">Il codice vale <strong>10 minuti</strong> e si può sbagliare al massimo <strong>5 volte</strong>; tra una richiesta e l'altra passa almeno un minuto. Se non arriva, controlla la cartella spam.</p>
+      </div>
+      <p id="otp-msg" class="auth-msg" style="display:none"></p>
+    </div>
+
+    <p>Account attivo? <a class="pulsante" href="index.html">Vai all'editor dei fumetti</a></p>
+    <p><button type="button" id="btn-esci" class="pulsante pulsante-google">Esci</button></p>
+  </div>
+</main>
+<footer>
+  <p>Fumetti Bisesi Gianluca — strumento gratuito di Gianluca Bisesi, attività «Siti Web &amp; Social Media Manager»</p>
+  <p>Sito realizzato da Gianluca Bisesi</p>
+  <p><a class="pulsante" href="mailto:contatti@vetrina2027.it">Scrivimi via email</a> <a class="pulsante pulsante-whatsapp" href="https://wa.me/393791607767?text=Buongiorno%2C%20vorrei%20informazioni" target="_blank" rel="noopener">Contattami su WhatsApp</a></p>
+  <p><a href="privacy.html">Privacy</a></p>
+</footer>
+<script type="module" src="auth.js"></script>
+<script type="module" src="otp.js"></script>
+
+<!-- RETE VETRINA -->
+<div style="background:#111111;color:#eeeeee;padding:18px 12px;text-align:center;font-family:Arial,sans-serif;font-size:14px;line-height:1.9">
+<strong>La nostra rete</strong><br>
+<a href="https://vetrinaoccasioni.site/" style="color:#ffb400">Vetrina Occasioni</a> &middot;
+<a href="https://vetrinaauto.space/" style="color:#ffb400">Vetrina Auto</a> &middot;
+<a href="https://vetrinaterminiimerese.fun/" style="color:#ffb400">Vetrina Termini Imerese</a> &middot;
+<a href="https://vetrinaoccasioni.github.io/vetrina-lavoro/" style="color:#ffb400">Vetrina Lavoro</a> &middot;
+<a href="https://vetrinaoccasioni.github.io/convertitore-file/" style="color:#ffb400">Convertitore File</a> &middot;
+<span style="color:#ffffff;font-weight:bold">Fumetti Bisesi Gianluca</span> &middot;
+<a href="https://gianlucabisesisocialmediamanager.space/" style="color:#ffb400">Gianluca Bisesi Social Media Manager</a> &middot;
+<a href="https://sitoa99.it/" style="color:#ffb400">Sito a 99€</a> &middot;
+<a href="https://www.vetrina2027.it/" style="color:#ffb400">Siti Web &amp; Social Media Manager</a>
+</div>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
