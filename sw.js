@@ -1,6 +1,6 @@
 // Service worker Fumetti Bisesi Gianluca — cache leggera per avvio rapido dell'app installata.
 // Nota: le librerie esterne (html2canvas e Firebase) arrivano da CDN e non vengono messe in cache qui.
-var CACHE = "fumetti-v4";
+var CACHE = "fumetti-v5";
 var PAGINE = [
   "./",
   "./index.html",
